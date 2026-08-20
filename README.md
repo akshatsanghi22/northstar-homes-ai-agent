@@ -31,12 +31,7 @@ uvicorn app.main:app --reload
 - Click **"End & Extract Analytics"** any time after a few turns to see the structured lead summary on the right.
 - Click the 🎤 to speak instead of typing (Chrome/Edge only); Aisha will speak her reply back.
 
-### Scripted test scenarios
-With the server running, in a second terminal:
-```bash
-pip install requests
-python test_scenarios.py
-```
+
 This scripts 9 conversations end-to-end (price/location Q&A, hallucination guardrail, price objection, Hinglish booking, failed booking, busy/follow-up, DND, off-topic/prompt-injection, human escalation) and prints each input alongside the agent's actual reply and the resulting analytics, so expected-vs-actual behaviour is easy to eyeball.
 
 ## Project structure
