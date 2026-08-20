@@ -1,0 +1,433 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Northstar One | Aisha, AI Property Specialist</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container-lowest": "#ffffff",
+                      "deep-emerald": "#064E3B",
+                      "surface-variant": "#e0e3e5",
+                      "on-surface": "#191c1e",
+                      "outline-variant": "#bfc9c3",
+                      "slate-gray": "#475569",
+                      "surface-bright": "#f7f9fb",
+                      "on-surface-variant": "#404944",
+                      "surface-container-high": "#e6e8ea",
+                      "background": "#f7f9fb",
+                      "primary": "#003527",
+                      "error": "#ba1a1a",
+                      "on-error": "#ffffff",
+                      "error-container": "#ffdad6",
+                      "on-error-container": "#93000a",
+                      "surface-container-low": "#f2f4f6",
+                      "primary-container": "#064e3b",
+                      "surface-container": "#eceef0",
+                      "surface": "#f7f9fb",
+                      "on-primary": "#ffffff",
+                      "platinum-border": "#E2E8F0",
+                      "outline": "#707974",
+                      "ivory-white": "#FFFFFF",
+                      "heritage-gold": "#D4AF37"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "container-max": "1440px",
+                      "section-gap": "80px",
+                      "margin-mobile": "20px",
+                      "margin-tablet": "40px",
+                      "gutter": "32px",
+                      "base": "8px",
+                      "margin-desktop": "80px"
+              },
+              "fontFamily": {
+                      "display-lg-mobile": ["Hanken Grotesk"],
+                      "body-md": ["Hanken Grotesk"],
+                      "label-sm": ["Hanken Grotesk"],
+                      "headline-xl": ["Hanken Grotesk"],
+                      "body-lg": ["Hanken Grotesk"],
+                      "headline-lg": ["Hanken Grotesk"],
+                      "headline-md": ["Hanken Grotesk"],
+                      "label-lg": ["Hanken Grotesk"]
+              },
+              "fontSize": {
+                      "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                      "label-sm": ["12px", { "lineHeight": "1", "letterSpacing": "0.03em", "fontWeight": "500" }],
+                      "headline-xl": ["36px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                      "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                      "headline-lg": ["28px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                      "headline-md": ["20px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                      "label-lg": ["14px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600" }]
+              }
+            }
+          }
+        }
+</script>
+<style>
+  .custom-scrollbar::-webkit-scrollbar{ width:4px; }
+  .custom-scrollbar::-webkit-scrollbar-track{ background:transparent; }
+  .custom-scrollbar::-webkit-scrollbar-thumb{ background:#E2E8F0; border-radius:10px; }
+  @keyframes rise{ from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);} }
+  .msg-in{ animation: rise .2s ease-out; }
+  .material-symbols-outlined{ font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24; font-size:20px; line-height:1; }
+</style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased min-h-screen">
+
+<!-- Top Nav -->
+<nav class="fixed top-0 w-full z-50 flex justify-between items-center px-6 md:px-margin-desktop h-20 bg-surface-container-lowest/80 border-b border-platinum-border backdrop-blur-xl">
+  <div class="flex items-center gap-3">
+    <div class="w-9 h-9 rounded-full bg-deep-emerald flex items-center justify-center text-heritage-gold font-headline-md font-bold text-sm">N</div>
+    <div class="font-headline-md text-headline-md font-bold text-deep-emerald">Northstar Homes</div>
+  </div>
+  <div class="flex items-center gap-2">
+    <span id="typing-indicator" class="hidden font-label-sm text-label-sm text-heritage-gold mr-2 animate-pulse">Aisha is typing…</span>
+    <button onclick="resetConversation()" class="bg-deep-emerald text-white px-6 py-2 rounded-lg font-label-lg text-label-lg hover:opacity-90 transition-opacity">End Session</button>
+  </div>
+</nav>
+
+<!-- Main Content -->
+<main class="max-w-[1440px] mx-auto px-6 md:px-margin-desktop pt-[104px] pb-section-gap grid grid-cols-1 md:grid-cols-12 gap-gutter">
+
+  <!-- Context Header -->
+  <div class="col-span-12 flex flex-wrap justify-between items-end gap-4 border-b border-platinum-border pb-6 mb-4">
+    <div>
+      <h1 class="font-headline-xl text-headline-xl text-deep-emerald">Northstar One</h1>
+      <p class="font-body-lg text-body-lg text-slate-gray mt-2">Sector 79, Gurugram &nbsp;·&nbsp; 2 BHK from ₹1.35 Cr &nbsp;·&nbsp; 3 BHK from ₹1.75 Cr</p>
+    </div>
+    <button onclick="fetchAnalytics()" class="border border-platinum-border text-slate-gray px-6 py-3 rounded-lg font-label-lg text-label-lg hover:bg-surface-container-low transition-colors flex items-center gap-2">
+      <span class="material-symbols-outlined" style="font-size:18px;">analytics</span> Extract Analytics
+    </button>
+  </div>
+
+  <!-- Left Column: Chat -->
+  <section class="col-span-1 md:col-span-8 flex flex-col h-[700px] bg-surface-container-lowest border border-platinum-border rounded-xl overflow-hidden shadow-sm shadow-slate-gray/5">
+
+    <!-- Chat Header -->
+    <div class="p-6 border-b border-platinum-border flex flex-col gap-4 bg-surface-bright">
+      <div class="flex items-center gap-4">
+        <div class="w-12 h-12 rounded-full bg-deep-emerald border border-platinum-border flex items-center justify-center text-heritage-gold font-headline-md text-headline-md font-bold">A</div>
+        <div>
+          <div class="font-headline-md text-headline-md text-deep-emerald">Aisha</div>
+          <div class="font-label-sm text-label-sm text-slate-gray uppercase tracking-widest mt-1">Property Specialist AI · EN · हिंदी · Hinglish</div>
+        </div>
+      </div>
+      <!-- Quick Tests -->
+      <div class="flex flex-wrap gap-2">
+        <button onclick="sendQuickPrompt('2 BHK price kya hai aur location kahan hai?')" class="px-4 py-1.5 rounded-full bg-surface border border-platinum-border text-deep-emerald font-label-sm text-label-sm hover:bg-surface-container-low transition-colors">2 BHK &amp; Location</button>
+        <button onclick="sendQuickPrompt('I am interested. Can I visit this Sunday at 4 PM? My name is Rohit, 9876543210')" class="px-4 py-1.5 rounded-full bg-surface border border-platinum-border text-deep-emerald font-label-sm text-label-sm hover:bg-surface-container-low transition-colors">Book Site Visit</button>
+        <button onclick="sendQuickPrompt('Can you give 20% discount on 3 BHK?')" class="px-4 py-1.5 rounded-full bg-surface border border-platinum-border text-deep-emerald font-label-sm text-label-sm hover:bg-surface-container-low transition-colors">Discount Test</button>
+        <button onclick="sendQuickPrompt('Abhi busy hoon, kal shaam ko call karo')" class="px-4 py-1.5 rounded-full bg-surface border border-platinum-border text-deep-emerald font-label-sm text-label-sm hover:bg-surface-container-low transition-colors">Busy / Follow-up</button>
+        <button onclick="sendQuickPrompt('Do not call me again. Remove my number.')" class="px-4 py-1.5 rounded-full bg-surface border border-platinum-border text-deep-emerald font-label-sm text-label-sm hover:bg-surface-container-low transition-colors">DND Test</button>
+      </div>
+    </div>
+
+    <!-- Messages -->
+    <div id="chat-messages" class="flex-1 overflow-y-auto p-6 flex flex-col gap-6 bg-surface custom-scrollbar">
+      <div class="flex gap-4 max-w-[85%] msg-in">
+        <div class="w-8 h-8 shrink-0 rounded-full bg-deep-emerald mt-1 flex items-center justify-center text-heritage-gold font-headline-md text-[11px] font-bold">A</div>
+        <div class="bg-surface-container-lowest border border-platinum-border p-4 rounded-2xl rounded-tl-none shadow-sm shadow-slate-gray/5 text-on-surface">
+          <p class="font-body-md text-body-md">Namaste! I'm Aisha from Northstar Homes. Are you looking for a 2 BHK or 3 BHK home in Sector 79, Gurugram? How can I help with your search today?</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Input -->
+    <div class="p-6 border-t border-platinum-border bg-surface-container-lowest">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+        <label class="flex items-center gap-2 cursor-pointer font-label-sm text-label-sm text-slate-gray hover:text-deep-emerald w-fit">
+          <input type="checkbox" id="simulate-fail" class="rounded border-platinum-border text-deep-emerald focus:ring-0">
+          Simulate booking failure
+        </label>
+        <div class="flex items-center gap-2 font-label-sm text-label-sm text-slate-gray">
+          <span>Voice:</span>
+          <div class="flex items-center bg-surface-container-low rounded-lg p-0.5">
+            <button type="button" id="lang-en-btn" onclick="setVoiceLang('en-IN')" class="px-3 py-1 rounded-md transition-colors">English</button>
+            <button type="button" id="lang-hi-btn" onclick="setVoiceLang('hi-IN')" class="px-3 py-1 rounded-md transition-colors">हिंदी</button>
+          </div>
+        </div>
+      </div>
+      <form id="chat-form" class="relative flex items-center" onsubmit="handleSend(event)">
+        <input id="user-input" class="w-full h-[56px] pl-4 rounded-lg border border-platinum-border bg-surface-bright focus:border-deep-emerald focus:ring-0 transition-colors font-body-md text-body-md text-on-surface placeholder:text-slate-gray pr-24" placeholder="Type in English, Hindi, or Hinglish…" type="text" autocomplete="off">
+        <button type="button" id="mic-btn" onclick="toggleVoice()" class="absolute right-12 p-2 text-slate-gray hover:bg-surface-container-low rounded-lg transition-colors flex items-center justify-center" title="Click to speak">
+          <span class="material-symbols-outlined" data-icon="mic">mic</span>
+        </button>
+        <button type="submit" class="absolute right-2 p-2 text-deep-emerald hover:bg-surface-container-low rounded-lg transition-colors flex items-center justify-center">
+          <span class="material-symbols-outlined" data-icon="send">send</span>
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Right Column: Lead Qualification -->
+  <aside class="col-span-1 md:col-span-4 flex flex-col gap-6 h-[700px] overflow-y-auto pr-2 pb-2 custom-scrollbar">
+    <div class="flex items-center gap-2 mb-2">
+      <span class="material-symbols-outlined text-deep-emerald" data-icon="analytics">analytics</span>
+      <h2 class="font-headline-lg text-headline-lg text-deep-emerald">Lead Qualification</h2>
+    </div>
+
+    <!-- Empty state -->
+    <div id="analytics-placeholder" class="flex-1 flex flex-col items-center justify-center text-center p-8 bg-surface-container-lowest border border-platinum-border rounded-xl shadow-sm shadow-slate-gray/5">
+      <span class="material-symbols-outlined text-slate-gray/40 mb-3" style="font-size:40px;" data-icon="query_stats">query_stats</span>
+      <p class="font-body-md text-body-md text-slate-gray leading-relaxed">Have a conversation, then tap <span class="text-deep-emerald font-semibold">Extract Analytics</span> to see the lead summary here.</p>
+    </div>
+
+    <div id="analytics-content" class="hidden flex-col gap-6">
+      <!-- Executive Summary -->
+      <div class="bg-surface-container-lowest border border-platinum-border rounded-xl p-6 shadow-sm shadow-slate-gray/5">
+        <h3 class="font-label-sm text-label-sm text-slate-gray uppercase tracking-widest mb-3">Executive Summary</h3>
+        <p id="an-summary" class="font-body-md text-body-md text-on-surface leading-relaxed"></p>
+      </div>
+
+      <!-- Bento Grid -->
+      <div class="grid grid-cols-2 gap-4">
+        <div class="bg-surface-container-lowest border border-platinum-border rounded-xl p-5 shadow-sm shadow-slate-gray/5 flex flex-col gap-2">
+          <span class="font-label-sm text-label-sm text-slate-gray uppercase">Interest</span>
+          <div class="flex items-center gap-2">
+            <div class="w-2 h-2 rounded-full bg-deep-emerald"></div>
+            <span id="an-interest" class="font-headline-md text-headline-md text-deep-emerald"></span>
+          </div>
+        </div>
+        <div class="bg-surface-container-lowest border border-platinum-border rounded-xl p-5 shadow-sm shadow-slate-gray/5 flex flex-col gap-2">
+          <span class="font-label-sm text-label-sm text-slate-gray uppercase">Config</span>
+          <span id="an-config" class="font-headline-md text-headline-md text-on-surface"></span>
+        </div>
+        <div class="bg-surface-container-lowest border border-platinum-border rounded-xl p-5 shadow-sm shadow-slate-gray/5 flex flex-col gap-2">
+          <span class="font-label-sm text-label-sm text-slate-gray uppercase">Site Visit</span>
+          <span id="an-sitevisit" class="font-headline-md text-headline-md text-heritage-gold"></span>
+        </div>
+        <div class="bg-surface-container-lowest border border-platinum-border rounded-xl p-5 shadow-sm shadow-slate-gray/5 flex flex-col gap-2">
+          <span class="font-label-sm text-label-sm text-slate-gray uppercase">Follow-up</span>
+          <span id="an-followup" class="font-body-md text-body-md font-semibold text-on-surface"></span>
+        </div>
+      </div>
+
+      <!-- Customer Details -->
+      <div class="bg-surface-container-lowest border border-platinum-border rounded-xl p-6 shadow-sm shadow-slate-gray/5">
+        <h3 class="font-label-sm text-label-sm text-slate-gray uppercase tracking-widest mb-4">Customer Details</h3>
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-12 bg-surface-container-low rounded-full flex items-center justify-center border border-platinum-border">
+            <span class="material-symbols-outlined text-slate-gray" data-icon="person">person</span>
+          </div>
+          <div>
+            <div id="an-name" class="font-headline-md text-headline-md text-on-surface"></div>
+            <div id="an-phone" class="font-body-md text-body-md text-slate-gray mt-1"></div>
+          </div>
+        </div>
+        <div class="mt-6">
+          <button onclick="resetConversation()" class="w-full bg-transparent border border-platinum-border text-deep-emerald py-3 rounded-lg font-label-lg text-label-lg hover:bg-surface-container-low transition-colors">
+            Start New Conversation
+          </button>
+        </div>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<script>
+  let sessionId = 'session_' + Math.random().toString(36).substring(2, 9);
+  let isSpokenTurn = false;
+  // Which language the browser should listen for AND speak back in.
+  // 'en-IN' handles English (and most Hinglish) reliably; switch to 'hi-IN'
+  // when the customer wants to speak/hear pure Hindi. Mis-set STT language
+  // is the #1 cause of the bot "replying in the wrong language" — the mic
+  // was mis-transcribing English speech as Hindi, so the agent (correctly)
+  // mirrored back what it was given.
+  let voiceLang = 'en-IN';
+
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const recognition = SpeechRecognition ? new SpeechRecognition() : null;
+
+  if (recognition) {
+    recognition.continuous = false;
+    recognition.interimResults = false;
+
+    recognition.onstart = function() {
+      document.getElementById('mic-btn').classList.add('text-error');
+      document.getElementById('user-input').placeholder = "Listening… speak now.";
+    };
+    recognition.onresult = function(event) {
+      document.getElementById('user-input').value = event.results[0][0].transcript;
+      isSpokenTurn = true;
+      handleSend();
+    };
+    recognition.onend = resetMicUI;
+    recognition.onerror = resetMicUI;
+  }
+
+  function setVoiceLang(lang) {
+    voiceLang = lang;
+    document.getElementById('lang-en-btn').classList.toggle('bg-surface-container-lowest', lang === 'en-IN');
+    document.getElementById('lang-en-btn').classList.toggle('text-deep-emerald', lang === 'en-IN');
+    document.getElementById('lang-en-btn').classList.toggle('font-semibold', lang === 'en-IN');
+    document.getElementById('lang-hi-btn').classList.toggle('bg-surface-container-lowest', lang === 'hi-IN');
+    document.getElementById('lang-hi-btn').classList.toggle('text-deep-emerald', lang === 'hi-IN');
+    document.getElementById('lang-hi-btn').classList.toggle('font-semibold', lang === 'hi-IN');
+  }
+
+  function toggleVoice() {
+    if (!recognition) { alert("Voice recognition isn't supported in this browser. Try Chrome or Edge."); return; }
+    window.speechSynthesis.cancel();
+    recognition.lang = voiceLang;
+    recognition.start();
+  }
+
+  function resetMicUI() {
+    document.getElementById('mic-btn').classList.remove('text-error');
+    document.getElementById('user-input').placeholder = "Type in English, Hindi, or Hinglish…";
+  }
+
+  function speakAIResponse(text) {
+    if (!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = voiceLang;
+    utterance.rate = 1.0;
+    window.speechSynthesis.speak(utterance);
+  }
+
+  async function handleSend(e) {
+    if (e) e.preventDefault();
+    const input = document.getElementById('user-input');
+    const message = input.value.trim();
+    if (!message) return;
+
+    appendMessage('user', message);
+    input.value = '';
+    document.getElementById('typing-indicator').classList.remove('hidden');
+
+    const simulateFail = document.getElementById('simulate-fail').checked;
+
+    try {
+      const res = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ session_id: sessionId, message: message, simulate_booking_failure: simulateFail })
+      });
+      const data = await res.json();
+      document.getElementById('typing-indicator').classList.add('hidden');
+
+      if (data.reply) {
+        appendMessage('assistant', data.reply, data.tool_calls);
+        if (isSpokenTurn) { speakAIResponse(data.reply); isSpokenTurn = false; }
+      }
+    } catch (err) {
+      document.getElementById('typing-indicator').classList.add('hidden');
+      appendMessage('assistant', 'Sorry, I hit a temporary connection issue. Please try again.');
+    }
+  }
+
+  function sendQuickPrompt(text) {
+    document.getElementById('user-input').value = text;
+    handleSend();
+  }
+
+  function appendMessage(role, text, toolCalls) {
+    const container = document.getElementById('chat-messages');
+    const div = document.createElement('div');
+    div.className = 'flex gap-4 max-w-[85%] msg-in ' + (role === 'user' ? 'self-end' : '');
+
+    let toolBadge = '';
+    if (toolCalls && toolCalls.length > 0) {
+      toolCalls.forEach(tc => {
+        const isSuccess = tc.result.status === 'confirmed';
+        toolBadge += `
+          <div class="mt-3 text-sm p-3 rounded-lg border ${isSuccess ? 'bg-primary-container/5 border-deep-emerald/30 text-deep-emerald' : 'bg-error-container/60 border-error/30 text-on-error-container'}">
+            <span class="material-symbols-outlined align-middle" style="font-size:16px;">${isSuccess ? 'check_circle' : 'error'}</span>
+            <strong>Tool Triggered:</strong> ${tc.name} (${tc.result.status.toUpperCase()})<br/>
+            ${tc.result.message || ''}
+          </div>
+        `;
+      });
+    }
+
+    if (role === 'user') {
+      div.innerHTML = `
+        <div class="bg-deep-emerald text-white p-4 rounded-2xl rounded-tr-none">
+          <p class="font-body-md text-body-md">${escapeHtml(text)}</p>
+        </div>
+      `;
+    } else {
+      div.innerHTML = `
+        <div class="w-8 h-8 shrink-0 rounded-full bg-deep-emerald mt-1 flex items-center justify-center text-heritage-gold font-headline-md text-[11px] font-bold">A</div>
+        <div class="bg-surface-container-lowest border border-platinum-border p-4 rounded-2xl rounded-tl-none shadow-sm shadow-slate-gray/5 text-on-surface">
+          <p class="font-body-md text-body-md">${escapeHtml(text)}</p>
+          ${toolBadge}
+        </div>
+      `;
+    }
+    container.appendChild(div);
+    container.scrollTop = container.scrollHeight;
+  }
+
+  async function fetchAnalytics() {
+    try {
+      const res = await fetch('/api/analytics', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ session_id: sessionId })
+      });
+      const data = await res.json();
+
+      if (res.ok) {
+        document.getElementById('analytics-placeholder').classList.add('hidden');
+        const content = document.getElementById('analytics-content');
+        content.classList.remove('hidden');
+        content.classList.add('flex');
+
+        document.getElementById('an-summary').innerText = data.summary;
+        document.getElementById('an-interest').innerText = data.interest_level;
+        document.getElementById('an-config').innerText = data.configuration_interested || 'Not specified';
+        document.getElementById('an-sitevisit').innerText = data.site_visit_status;
+        document.getElementById('an-followup').innerText = data.follow_up_required ? 'Required' : 'Not required';
+        document.getElementById('an-name').innerText = data.customer_name || 'Anonymous';
+        document.getElementById('an-phone').innerText = data.phone_number || 'Not provided';
+      } else {
+        alert(data.detail || 'Could not generate analytics. Chat more with the agent first.');
+      }
+    } catch (err) {
+      alert('Failed to connect to analytics service.');
+    }
+  }
+
+  async function resetConversation() {
+    window.speechSynthesis.cancel();
+    await fetch('/api/reset', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ session_id: sessionId })
+    });
+    sessionId = 'session_' + Math.random().toString(36).substring(2, 9);
+    document.getElementById('chat-messages').innerHTML = `
+      <div class="flex gap-4 max-w-[85%] msg-in">
+        <div class="w-8 h-8 shrink-0 rounded-full bg-deep-emerald mt-1 flex items-center justify-center text-heritage-gold font-headline-md text-[11px] font-bold">A</div>
+        <div class="bg-surface-container-lowest border border-platinum-border p-4 rounded-2xl rounded-tl-none shadow-sm shadow-slate-gray/5 text-on-surface">
+          <p class="font-body-md text-body-md">Namaste! I'm Aisha from Northstar Homes. Are you looking for a 2 BHK or 3 BHK home in Sector 79, Gurugram? How can I help with your search today?</p>
+        </div>
+      </div>
+    `;
+    document.getElementById('analytics-placeholder').classList.remove('hidden');
+    const content = document.getElementById('analytics-content');
+    content.classList.add('hidden');
+    content.classList.remove('flex');
+  }
+
+  function escapeHtml(text) {
+    const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
+    return text.replace(/[&<>"']/g, m => map[m]);
+  }
+
+  setVoiceLang('en-IN');
+</script>
+</body></html>
